@@ -1,24 +1,22 @@
 ---
 name: openspec-init
-description: Set OpenSpec up in a project - installs the CLI with Homebrew when missing, then runs openspec init. User-callable only. Use when the user asks to set up, initialize or install OpenSpec in a project.
+description: Set OpenSpec up in a project: install the CLI with Homebrew when missing, then run openspec init.
 disable-model-invocation: true
 ---
 
 # Initialize an OpenSpec project
 
-Run this skill's script by absolute path. It installs the CLI when missing, initializes the project, and prints what changed.
+Run this skill's script by absolute path from the skill directory:
 
 ```bash
 <skill-dir>/scripts/setup.sh [project-dir] [--tools <ids>] [--force] [--confirm]
 ```
 
-`<skill-dir>` is the directory listed for this skill.
-
 ## Steps
 
-1. Pick the project directory: the repository root the user is working in, not the current folder when they differ. Name your choice in one line and let them correct it. Never target a home, temp or empty directory.
+1. Pick the project directory: the repository root the user is working in, not the current folder when they differ. Name your choice in one line and let them correct it.
 2. Run the script. Tools default to `pi`; pass `--tools claude,cursor` when the user works with other assistants as well.
-3. Relay what the script actually printed: CLI version, the init output, and how many skill and prompt files were created and where. Do not invent counts.
+3. Relay what the script actually printed: CLI version, the init output, and how many skill and prompt files were created and where.
 4. Tell them how to invoke it: `/skill:openspec-propose <idea>` for skills, `/opsx-propose <idea>` for the prompt commands, and that pi must start in that folder (or `/reload`) with the project-trust prompt accepted.
 
 ## Stops

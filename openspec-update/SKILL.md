@@ -1,23 +1,21 @@
 ---
 name: openspec-update
-description: Upgrade the OpenSpec CLI through Homebrew and regenerate an existing project's skill and command files. User-callable only. Use when the user asks to update, upgrade or refresh OpenSpec in a project.
+description: Upgrade the OpenSpec CLI and regenerate a project's skill and command files.
 disable-model-invocation: true
 ---
 
 # Update an OpenSpec project
 
-Run this skill's script by absolute path. It upgrades the CLI where Homebrew owns it, then regenerates this project's instruction files.
+Run this skill's script by absolute path from the skill directory:
 
 ```bash
 <skill-dir>/scripts/update.sh [project-dir] [--dry-run] [--force] [--no-cli]
 ```
 
-`<skill-dir>` is the directory listed for this skill.
-
 ## Steps
 
 1. Confirm the target has an `openspec/` folder and name it. This skill refreshes an existing setup; it never creates one.
-2. Run the script. `openspec update` regenerates the skills and command files for the tools that project configured; `--no-cli` skips the CLI upgrade, `--dry-run` reports without writing.
+2. Run the script. `--no-cli` skips the CLI upgrade, `--dry-run` reports without writing.
 3. Report the CLI version before and after, the update output, and any tool whose files were skipped.
 4. Remind them to restart pi in that folder, or `/reload`, so the refreshed files load, and that a CLI upgrade means every other project needs its own `openspec update`.
 
