@@ -1,31 +1,13 @@
 ---
 name: openspec-init
-description: Set OpenSpec up in a project: install the CLI with Homebrew when missing, then run openspec init.
+description: "Set OpenSpec up in a project: install the CLI with Homebrew when missing, then run openspec init."
 disable-model-invocation: true
 ---
 
 # Initialize an OpenSpec project
 
-Run this skill's script by absolute path from the skill directory:
-
-```bash
-<skill-dir>/scripts/setup.sh [project-dir] [--tools <ids>] [--force] [--confirm]
-```
-
-## Steps
-
-1. Pick the project directory: the repository root the user is working in, not the current folder when they differ. Name your choice in one line and let them correct it.
-2. Run the script. Tools default to `pi`; pass `--tools claude,cursor` when the user works with other assistants as well.
-3. Relay what the script actually printed: CLI version, the init output, and how many skill and prompt files were created and where.
-4. Tell them how to invoke it: `/skill:openspec-propose <idea>` for skills, `/opsx-propose <idea>` for the prompt commands, and that pi must start in that folder (or `/reload`) with the project-trust prompt accepted.
-
-## Stops
-
-- Exit 4 means OpenSpec 1.x leftovers exist and `openspec init` deletes them without asking. Show the list, wait for the user's go-ahead, then re-run with `--force`.
-- Exit 2 on a folder with no project files means the target is wrong. Confirm the folder with the user; re-run with `--confirm` only when they say it is the right one.
-- Exit 3 means the CLI is missing and brew is unavailable, or that brew install failed. Report it and point at https://openspec.dev/docs/installation. Do not improvise another install method.
-- Never switch an existing install to a different method on your own; that leaves two copies competing on PATH.
-
-## If the script cannot run
-
-Do it by hand in the same order: `openspec --version`, then `brew install openspec` only after the user agrees, then `openspec init <dir> --tools <ids>`, then report what init printed.
+1. Name the project root. If the target is unclear or does not look like a project, confirm it with the user before continuing.
+2. Check for legacy `opsx-*.md` prompts in `~/.pi/agent/prompts/`, `~/.pi/prompts/`, and `~/.codex/prompts/`, and for old `commands/openspec/` directories or OpenSpec marker blocks in the project's `AGENTS.md` or `CLAUDE.md`. If you find any, list them and get approval first. Non-interactive `openspec init` can remove legacy files even without `--force`.
+3. If `openspec` is not on `PATH`, run `brew install openspec`. If Homebrew is unavailable or the install fails, stop and report it. Run `openspec --version` to verify the CLI before initializing.
+4. From the project root, run `openspec init --tools pi`. Add other tool IDs if the user requests them. For a new setup, use the default shared skills unless the user asks for `--scope project`. Leave an existing scope in place.
+5. Report what OpenSpec actually installed and where. Ask the user to run `/reload` in Pi and use `/skill:openspec-propose <idea>` if that skill was installed.

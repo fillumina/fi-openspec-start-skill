@@ -1,41 +1,22 @@
 # openspec-start-skill
 
-Two user-callable skills for setting up OpenSpec, plus the scripts they run.
+Two manual-only Pi skills for working with OpenSpec. They run the official commands directly.
 
-- `openspec-init` — installs the CLI with Homebrew when missing, then `openspec init`.
-- `openspec-update` — `brew upgrade openspec` when brew owns the CLI, then `openspec update` in the project.
+- `/skill:openspec-init` installs OpenSpec through Homebrew if needed and sets up Pi from the project root. New setups share workflow skills in `~/.agents/skills/` by default. Ask for `--scope project` to keep them in the project's `.agents/skills/` instead.
+- `/skill:openspec-update` upgrades the Homebrew CLI, then refreshes shared skills once or project-local skills in the selected project. Use `--dry-run` to preview without upgrading, or `--no-cli` to refresh only the skills. Project-local refreshes require OpenSpec 2.3 or later.
 
-Both set `disable-model-invocation: true`, so the model never picks them up on its own. Invoke them by name:
-
-```text
-/skill:openspec-init
-/skill:openspec-update
-```
-
-## Layout
-
-```text
-openspec-init/SKILL.md
-openspec-init/scripts/setup.sh
-openspec-update/SKILL.md
-openspec-update/scripts/update.sh
-```
+Pi does not invoke either helper automatically. The OpenSpec workflow skills they install, such as `/skill:openspec-propose`, are separate.
 
 ## Registration
 
-Pi discovers skills from `~/.agents/skills/`. Symlink each skill directory there:
+From this repository's root:
 
-```bash
-ln -s ~/Code/Skills/openspec-start-skill/openspec-init   ~/.agents/skills/openspec-init
-ln -s ~/Code/Skills/openspec-start-skill/openspec-update ~/.agents/skills/openspec-update
+```sh
+mkdir -p "$HOME/.agents/skills"
+ln -s "$PWD/openspec-init" "$HOME/.agents/skills/openspec-init"
+ln -s "$PWD/openspec-update" "$HOME/.agents/skills/openspec-update"
 ```
 
-Restart pi, or run `/reload`, after adding or editing a skill.
+Run `/reload` in Pi. Removing these two symlinks unregisters the helpers without removing the OpenSpec CLI, its workflow skills, or your project files.
 
-## Requirements
-
-`brew` on PATH for the install and upgrade paths, and `openspec` for `openspec init` and `openspec update`. The scripts fail with a message instead of guessing when either is missing.
-
-## Removing it
-
-Delete the two symlinks from `~/.agents/skills/` and this directory. Nothing else is written outside the project the scripts were pointed at.
+See the [OpenSpec CLI reference](https://openspec.dev/docs/cli) for the commands and skill locations.
